@@ -2,6 +2,10 @@
 
 **Series note:** This is **Paper 3 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds on Paper 1** (`sea-ad-spatial-progression-niches` — niche assignments, frozen dataset) **and Paper 2** (`sea-ad-snrna-merfish-state-mapping` — spatially mapped disease states), which together define the cell contexts in which signaling is inferred. Paper 4 builds on this paper's stage-resolved signaling results.
 
+![Concept figure: donors ordered along progression, stage-binned signaling inference, spatial filtering to true neighbors, rewiring statistics, and ROSMAP replication.](figures/concept_figure.svg)
+
+*Figure 1: The repository's pipeline in one view — ligand–receptor signaling is inferred within each progression stage, restricted to sender–receiver pairs that actually touch in mapped MERFISH tissue, compared across stages to find gained and lost edges, and re-tested in an independent cohort. (Editable Mermaid source: [docs/figures/concept_figure.md](figures/concept_figure.md).)*
+
 ## Background
 
 Brains run on conversation. Neurons do not merely fire at one another across synapses; they exchange secreted ligands with the glia that surround them, and glia talk back. Astrocytes regulate synapse formation, pruning, and metabolism; microglia survey tissue, prune synapses, and respond to damage signals; oligodendrocytes tune myelination in response to neuronal activity. In Alzheimer's disease (AD), this conversation changes profoundly. As amyloid-β plaques and phospho-tau pathology accumulate along the stereotyped progression described by Braak and Braak [1], microglia adopt disease-associated (DAM) states [2] and astrocytes adopt disease-associated (DAA) states [3], each with altered surface receptors and secreted factors. Single-nucleus RNA-seq studies of human AD brain have catalogued the resulting cell-type-specific expression changes [4, 5], including evidence that glial metabolic programs are linked to cognitive resilience [6].
