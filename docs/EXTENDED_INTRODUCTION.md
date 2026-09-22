@@ -1,5 +1,9 @@
 # Extended Introduction — Paper 3: How Alzheimer's Rewires the Brain's Cell-to-Cell Conversations
 
+![Concept figure: donors ordered along progression, stage-binned signaling inference, spatial filtering to true neighbors, rewiring statistics, and ROSMAP replication.](figures/concept_figure.svg)
+
+*Figure: the pipeline in one view — signaling is inferred within each progression stage, restricted to cell pairs that actually touch in mapped MERFISH tissue, compared across stages to find gained and lost conversations, and re-tested in an independent cohort.*
+
 > **Series note.** This is **Paper 3 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds on Paper 1** (`sea-ad-spatial-progression-niches` — which mapped 1.89M MERFISH cells from 27 donors and 69 sections into ~8 remodeling niches per section, with top neighborhood enrichment L4 IT – L5 IT at z = 31.2) **and Paper 2** (`sea-ad-snrna-merfish-state-mapping` — which maps deep molecular disease states onto those spatial coordinates). Paper 1 gave us the *where*, Paper 2 the *who-and-what-state*; this paper asks **who is talking to whom, and how the conversation changes as Alzheimer's progresses**. Paper 4 (`sea-ad-cross-region-extension`) tests whether our findings generalize across brain regions.
 
 **Who this is for:** readers with zero biology or academic background.
@@ -26,22 +30,35 @@ In a healthy brain this is a well-run group chat. In Alzheimer's, two protein pa
 
 ## 3. How do you eavesdrop on cells? CellChat and NicheNet
 
-We cannot watch ligands fly between cells in human brain tissue. What we *can* measure — with RNA sequencing — is which ligand genes each cell has switched on and which receptor genes its neighbors have switched on. From that, we can *infer* likely conversations:
+We cannot watch ligands fly between cells in human brain tissue. What we *can* measure — with RNA sequencing — is which ligand genes each cell has switched on and which receptor genes its neighbors have switched on. From that, we can *infer* likely conversations. Before naming any tool, here is the whole idea on a toy example with made-up numbers.
 
-- **CellChat** [7] takes a curated phonebook of known ligand–receptor pairs and computes, for every sender–receiver cell-type pair, a communication probability. Analogy: if Alice's phone shows she typed a message and Bob's phone shows his ringer is on and he has Alice's number, a text probably went through.
-- **NicheNet** [8] goes one step further: it checks whether the receiver's *downstream genes* — the genes known to respond to that ligand — actually changed. Analogy: not just "the text was delivered" but "Bob then did the thing the text asked." That regulatory evidence makes NicheNet better at prioritizing which ligands are driving real change.
+Suppose the phonebook of known message–lock pairs has two entries: ligand "CALM" fits receptor "calm-R", and ligand "ALARM" fits receptor "alarm-R". We measure average gene activity in astrocytes (senders) and in the neurons next to them (receivers):
 
-The core CellChat formula is:
+| message → lock | sender astrocytes (ligand activity) | receiver neurons (receptor activity) | conversation score = sender × receiver |
+|---|---|---|---|
+| CALM → calm-R | 6 | 5 | 30 |
+| ALARM → alarm-R | 1 | 1 | 1 |
+
+The score is just a product: a conversation can only be loud if *both* sides are loud — a shouted message with no lock on the other end (6 × 0) scores zero, and so does a displayed lock nobody is messaging (0 × 5). In this toy tissue, astrocytes are mainly telling neurons to calm down.
+
+Is a score of 30 impressive? Only relative to chance. So we do the same trick Paper 1 used for neighbor counts: **shuffle the cell-type labels** (relabel cells at random, keeping all measurements), recompute the score, and repeat many times. If shuffled datasets routinely also produce ~30, the real score means nothing; if shuffles give 2, 5, 1, 4, then 30 is far above anything random relabeling produced, and we trust it. That is the entire logic of the "permutation nulls" and "communication probabilities" below.
+
+Now the two tools automate this at scale:
+
+- **CellChat** [7] takes a curated phonebook of known ligand–receptor pairs and computes the product-style score for every sender–receiver cell-type pair, adjusted for how many cells of each type exist and checked against the label-shuffle trick. Analogy: if Alice's phone shows she typed a message and Bob's phone shows his ringer is on and he has Alice's number, a text probably went through.
+- **NicheNet** [8] goes one step further: it checks whether the receiver's *downstream genes* — the genes already known, from prior experiments, to respond to that ligand — actually changed in the receiving cells. Toy version: science says ligand CALM normally switches on receiver genes G1, G2, G3. In our neurons, the genes that changed are G1, G2, and G9. Two of CALM's three known fingerprints appear — evidence that CALM really arrived and acted, not just that it was sent. Analogy: not just "the text was delivered" but "Bob then did the thing the text asked." That regulatory evidence makes NicheNet better at prioritizing which ligands are driving real change.
+
+The core CellChat shorthand, after the toy table:
 
 > **P(ligand L from sender A → receptor R on receiver B) ∝ mean expression of L in A × mean expression of R in B, rescaled by how many cells of each type exist and compared against shuffled label nulls.**
 
-*Plain sentence:* a conversation scores high when senders strongly express the message *and* receivers strongly express the matching lock, and we only trust scores that beat what random relabeling of cells would produce.
+*Plain sentence:* a conversation scores high when senders strongly express the message *and* receivers strongly express the matching lock — the multiplication from the toy table — and we only trust scores that beat what random relabeling of cells would produce. ("∝" means "proportional to": the score grows as the product grows, up to rescaling.)
 
 NicheNet's core scoring is:
 
 > **ligand activity(L) = how well L's known target genes predict the observed gene-expression changes in the receiver (an AUC-like score).**
 
-*Plain sentence:* a ligand is "active" when the genes it is known to switch on are precisely the genes that did switch on in the receiving cells.
+*Plain sentence:* a ligand is "active" when the genes it is known to switch on are precisely the genes that did switch on in the receiving cells — the fingerprint match from the toy example. ("AUC" is just a standard way to grade such fingerprint lists: how often a truly changed gene ranks above an unchanged one.)
 
 Free resources for the underlying math and stats:
 
@@ -52,7 +69,7 @@ Free resources for the underlying math and stats:
 
 ## 4. Why "where" matters: spatial constraint
 
-A text only arrives if the phones are in range. Ligands diffuse over tiny distances or require direct contact, so **only neighboring cells can realistically signal**. Dissociated sequencing (the blender) cannot see neighbors — but MERFISH [9] can. That is why Paper 2's mapped MERFISH tissue is the launchpad for this paper: we plan to restrict candidate ligand–receptor edges to sender–receiver pairs that actually sit next to each other in real tissue, using spatial co-occurrence statistics [12]. This one filter removes a huge fraction of the false positives that plague blend-only signaling studies.
+A text only arrives if the phones are in range. Ligands diffuse over tiny distances or require direct contact, so **only neighboring cells can realistically signal**. Dissociated sequencing (the blender) cannot see neighbors — but MERFISH [9] can. That is why Paper 2's mapped MERFISH tissue is the launchpad for this paper: we plan to restrict candidate ligand–receptor edges to sender–receiver pairs that actually sit next to each other in real tissue, using the same neighbor-counting statistics as Paper 1 [12]. This one filter removes a huge fraction of the false positives that plague blend-only signaling studies.
 
 ```mermaid
 flowchart LR
@@ -66,7 +83,7 @@ flowchart LR
 
 ## 5. What "rewiring" means here
 
-Most AD signaling studies compare two buckets — "AD" versus "control." That is like comparing a city's traffic at 3 a.m. and 6 p.m. and declaring one change: it conflates everything in between. SEA-AD gives each donor a continuous **pseudo-progression score** [10] — a position on the disease timeline built from quantitative pathology — and Paper 1 froze that model. We therefore plan to bin donors into stages and ask, *stage by stage*: which glia→neuron edges appear? Which vanish? Which reroute from one receiver to another? A **rewired edge** is simply a conversation whose strength changes significantly along that timeline. And because Paper 1 found niches that remodel early, we can ask the sharper question: is the rewiring *concentrated inside the remodeling niches* — is the tissue restructuring mechanistically coupled to the conversation change?
+Most AD signaling studies compare two buckets — "AD" versus "control." That is like comparing a city's traffic at 3 a.m. and 6 p.m. and declaring one change: it conflates everything in between. SEA-AD gives each donor a continuous **pseudo-progression score** [10] — a position on the disease timeline built from quantitative pathology — and Paper 1 froze that model. We therefore plan to bin donors into stages and ask, *stage by stage*: which glia→neuron edges appear? Which vanish? Which reroute from one receiver to another? A **rewired edge** is simply a conversation whose strength changes significantly along that timeline — "significantly" meaning: bigger than the changes we see when we shuffle the stage labels on donors, the same shuffle-test logic as in Section 3, one level up. And because Paper 1 found niches that remodel early, we can ask the sharper question: is the rewiring *concentrated inside the remodeling niches* — is the tissue restructuring mechanistically coupled to the conversation change?
 
 ```mermaid
 flowchart TB
