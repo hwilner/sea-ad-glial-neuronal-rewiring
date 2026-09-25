@@ -2,7 +2,7 @@
 
 **Series note:** This is **Paper 3 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds on Paper 1** (`sea-ad-spatial-progression-niches` — niche assignments, frozen dataset) **and Paper 2** (`sea-ad-snrna-merfish-state-mapping` — spatially mapped disease states), which together define the cell contexts in which signaling is inferred. Paper 4 builds on this paper's stage-resolved signaling results.
 
-![Concept figure: donors ordered along progression, stage-binned signaling inference, spatial filtering to true neighbors, rewiring statistics, and ROSMAP replication.](figures/concept_figure.svg)
+![Concept figure: donors ordered along progression, stage-binned signaling inference, spatial filtering to true neighbors, rewiring statistics, and ROSMAP replication.](figures/01-concept-schematic.png)
 
 *Figure 1: The repository's pipeline in one view — ligand–receptor signaling is inferred within each progression stage, restricted to sender–receiver pairs that actually touch in mapped MERFISH tissue, compared across stages to find gained and lost edges, and re-tested in an independent cohort. (Editable Mermaid source: [docs/figures/concept_figure.md](figures/concept_figure.md).)*
 

@@ -1,12 +1,16 @@
 # Extended Introduction — Paper 3: How Alzheimer's Rewires the Brain's Cell-to-Cell Conversations
 
-![Concept figure: donors ordered along progression, stage-binned signaling inference, spatial filtering to true neighbors, rewiring statistics, and ROSMAP replication.](figures/concept_figure.svg)
+![Concept figure: donors ordered along progression, stage-binned signaling inference, spatial filtering to true neighbors, rewiring statistics, and ROSMAP replication.](figures/01-concept-schematic.png)
 
 *Figure: the pipeline in one view — signaling is inferred within each progression stage, restricted to cell pairs that actually touch in mapped MERFISH tissue, compared across stages to find gained and lost conversations, and re-tested in an independent cohort.*
 
 > **Series note.** This is **Paper 3 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds on Paper 1** (`sea-ad-spatial-progression-niches` — which mapped 1.89M MERFISH cells from 27 donors and 69 sections into ~8 remodeling niches per section, with top neighborhood enrichment L4 IT – L5 IT at z = 31.2) **and Paper 2** (`sea-ad-snrna-merfish-state-mapping` — which maps deep molecular disease states onto those spatial coordinates). Paper 1 gave us the *where*, Paper 2 the *who-and-what-state*; this paper asks **who is talking to whom, and how the conversation changes as Alzheimer's progresses**. Paper 4 (`sea-ad-cross-region-extension`) tests whether our findings generalize across brain regions.
 
 **Who this is for:** readers with zero biology or academic background.
+
+![Data collection and measurement workflow: cell-type resolved spatial expression from SEA-AD is used to infer glial-neuronal ligand-receptor signaling, with an independent ROSMAP cohort used for validation](figures/02-data-collection.png)
+
+*Data workflow: Cell-type resolved spatial expression from SEA-AD is used to infer glial-neuronal ligand-receptor signaling, with an independent ROSMAP cohort used for validation.*
 
 ## 1. The one-sentence version
 
