@@ -1,0 +1,25 @@
+pair_id,ligand,receptor,source,table_version
+LR001,TGFB1,TGFBR1+TGFBR2,manual curation: glia-neuron signaling literature consensus,1.0
+LR002,APOE,LRP1,manual curation: glia-neuron signaling literature consensus,1.0
+LR003,APOE,LDLR,manual curation: glia-neuron signaling literature consensus,1.0
+LR004,CX3CL1,CX3CR1,manual curation: glia-neuron signaling literature consensus,1.0
+LR005,CCL2,CCR2,manual curation: glia-neuron signaling literature consensus,1.0
+LR006,IL1B,IL1R1,manual curation: glia-neuron signaling literature consensus,1.0
+LR007,TNF,TNFRSF1A,manual curation: glia-neuron signaling literature consensus,1.0
+LR008,NRG1,ERBB4,manual curation: glia-neuron signaling literature consensus,1.0
+LR009,NRG1,ERBB2+ERBB3,manual curation: glia-neuron signaling literature consensus,1.0
+LR010,BDNF,NTRK2,manual curation: glia-neuron signaling literature consensus,1.0
+LR011,GAS6,MERTK,manual curation: glia-neuron signaling literature consensus,1.0
+LR012,GAS6,AXL,manual curation: glia-neuron signaling literature consensus,1.0
+LR013,SPP1,CD44,manual curation: glia-neuron signaling literature consensus,1.0
+LR014,SPP1,ITGAV+ITGB5,manual curation: glia-neuron signaling literature consensus,1.0
+LR015,FGF2,FGFR1,manual curation: glia-neuron signaling literature consensus,1.0
+LR016,VEGFA,FLT1,manual curation: glia-neuron signaling literature consensus,1.0
+LR017,DLL1,NOTCH1,manual curation: glia-neuron signaling literature consensus,1.0
+LR018,JAG1,NOTCH2,manual curation: glia-neuron signaling literature consensus,1.0
+LR019,SLIT2,ROBO1,manual curation: glia-neuron signaling literature consensus,1.0
+LR020,IL34,CSF1R,manual curation: glia-neuron signaling literature consensus,1.0
+LR021,CSF1,CSF1R,manual curation: glia-neuron signaling literature consensus,1.0
+LR022,TGFA,EGFR,manual curation: glia-neuron signaling literature consensus,1.0
+LR023,NGF,NGFR,manual curation: glia-neuron signaling literature consensus,1.0
+LR024,SEMA3E,PLXND1,manual curation: glia-neuron signaling literature consensus,1.0
