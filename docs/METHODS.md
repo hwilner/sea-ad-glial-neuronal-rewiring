@@ -6,14 +6,16 @@
 
 This repository is at the **planning stage**. What exists today:
 
-- Repository scaffolding: `src/` (signaling-inference and network-comparison utilities will live here), `tests/` (synthetic tests), `docs/` (documentation), Python packaging with a `pytest` entry point.
+- Repository scaffolding: `src/` (signaling-inference and network-comparison utilities will live here), `tests/` (synthetic tests), `docs/` (documentation), Python packaging (`pyproject.toml`) with a `pytest` entry point.
 - An introduction for general readers (`docs/INTRODUCTION.md`) and an extended plain-language introduction (`docs/EXTENDED_INTRODUCTION.md`).
-- A backlog of five open issues defining the work plan:
-  - [#3 Submit ROSMAP Synapse DUA application early](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/3)
-  - [#4 Implement ligand–receptor signaling inference utility with synthetic tests](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/4)
-  - [#5 Compute rewiring statistics along pseudo-progression](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/5)
-  - [#2 Validate rewired edges in ROSMAP](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/2)
-  - [#1 Assemble results package and manuscript outline](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/1)
+- A backlog of sixteen issues defining the work plan. Issue
+  [#4 Implement ligand–receptor signaling inference utility with synthetic tests](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/4)
+  is closed — its utility is the committed `src/signaling.py`. The remaining
+  fifteen issues are open and are grouped under four umbrella issues:
+  - [#3 Submit ROSMAP Synapse DUA application early](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/3) — gates the ROSMAP work.
+  - [#5 Compute rewiring statistics along pseudo-progression](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/5) — children #6, #7, #8 and #9.
+  - [#2 Validate rewired edges in ROSMAP](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/2) — children #13, #10 and #14.
+  - [#1 Assemble results package and manuscript outline](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/1) — children #15, #11, #16 and #12.
 
 **Honest status: no analysis code has been run on real data and there are no results yet.** The ROSMAP data-use agreement has not yet been granted, which is why issue #3 (file it early) sits at the top of the practical to-do list.
 
