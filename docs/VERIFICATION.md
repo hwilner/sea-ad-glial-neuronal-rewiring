@@ -26,6 +26,7 @@ replication result exists, and none is claimed anywhere in this file.
 | `python -m pytest -q <repo>/tests` from an unrelated working directory | `59 passed in 0.47 s` |
 | `python tools/check_test_count.py` | `OK: every test-count claim in 1 file(s) matches the collected count (59).` |
 | `python -m py_compile` on every tracked Python file | clean, no output |
+| GitHub Actions run 44691161365 on `main` @ `9f5d07b` | six jobs, every step of every job concluded `success`; the five matrix jobs reported `59 passed` twice each — once from the repository root and once from an unrelated working directory — and the guard job reported `OK` |
 
 The planted-conversation checks quoted in the README were re-executed
 against the code of this revision and reproduce the values recorded in
@@ -59,6 +60,9 @@ permutation p-value is 1.0.
   states what was true at that revision. It is therefore exempt from the
   documentation-drift guard, and the exemption and its reason are printed
   on every guard run.
-- **No claim about the CI run of the merged revision.** The workflow run for
-  the merge commit on `main` is the authority for the CI status of this
-  revision; this file records only what was executed directly.
+- **The CI status of the revision that carries the code.** The code-bearing
+  merge is `9f5d07b`, and the GitHub Actions run for that commit is
+  [44691161365](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/actions/runs/44691161365);
+  it concluded `success` with six jobs, and every step of every job concluded
+  `success`. The commit that adds this line changes documentation only, so
+  the code it describes is unchanged since `9f5d07b`.
