@@ -406,14 +406,20 @@ def _as_expression_matrix(expression) -> np.ndarray:
 
 
 def _validate_genes(genes, n_genes: int) -> list:
-    """Validate the gene-symbol sequence against the matrix width.
+    """Validate and normalize the gene-symbol sequence against the matrix width.
+
+    Symbols are stripped of surrounding whitespace before they are compared,
+    exactly as context and stage labels are stripped in
+    :func:`_validate_labels`. Without that normalization a padded symbol is
+    accepted, never matches the curated table, and silently drops every
+    ligand-receptor pair that references it.
 
     Args:
         genes: Candidate sequence of gene symbols.
         n_genes: Required length (number of matrix columns).
 
     Returns:
-        list[str]: The symbols as a list.
+        list[str]: The stripped symbols as a list.
 
     Raises:
         ValueError: On length mismatch, non-string or empty symbols, or
@@ -423,12 +429,14 @@ def _validate_genes(genes, n_genes: int) -> list:
     if len(symbols) != n_genes:
         raise ValueError(
             f"genes length {len(symbols)} does not match expression columns {n_genes}")
+    normalized = []
     for symbol in symbols:
         if not isinstance(symbol, str) or not symbol.strip():
             raise ValueError(f"gene symbols must be non-empty strings, got {symbol!r}")
-    if len(set(symbols)) != len(symbols):
+        normalized.append(symbol.strip())
+    if len(set(normalized)) != len(normalized):
         raise ValueError("gene symbols must be unique")
-    return symbols
+    return normalized
 
 
 def _validate_labels(labels, n_cells: int, *, name: str) -> list:
