@@ -62,19 +62,30 @@ Planned work, mapped to the atomic issue backlog:
 | `tests/` | Synthetic tests for signaling-scoring invariants. |
 | `docs/` | Research status, methods scope, pre-registered results skeleton, and contribution guidance. |
 | `data/` | Versioned curated ligand–receptor pair table (`lr_pairs.csv`, v1.0). |
+| `pyproject.toml` | Project metadata, the declared dependency set and the pytest configuration. |
+| `tools/` | Repository guards that keep the documentation and the suite in agreement. |
 
 ## Use and validation
 
-Install the Python requirements in an isolated environment, then run:
+Install the project and its test dependencies in an isolated environment, then
+run:
 
 ```bash
+python -m pip install -e ".[test]"
 python -m pytest -q
 ```
 
-Latest validation (2026-10-21, main @ `bb80c67`, Python 3.12, CPU, numpy):
-56/56 synthetic tests pass in 0.19 s; planted conversations recovered at the
-hand-computed score with permutation p = 0.005; curated table loads (24 pairs,
-v1.0). Full record: [docs/RESULTS.md](docs/RESULTS.md), Table 6.
+`numpy` is the only runtime dependency and `pytest` is the only test
+dependency; both are declared in `pyproject.toml`, so the command above
+installs exactly what the CI workflow exercises.
+
+Latest validation (2026-11-20, branch
+`chore/daily-2026-11-20-glial-neuronal-rewiring`, Python 3.11, CPU, numpy
+2.4.6): 59/59 synthetic tests pass in 0.48 s; planted conversations recovered
+at the hand-computed score with permutation p = 0.005; curated table loads
+(24 pairs, v1.0). Full record:
+[docs/VERIFICATION.md](docs/VERIFICATION.md); the earlier validation of the
+inference utility itself is [docs/RESULTS.md](docs/RESULTS.md), Table 6.
 
 ## Keywords
 

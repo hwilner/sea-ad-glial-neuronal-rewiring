@@ -454,6 +454,42 @@ class ValidationTest(unittest.TestCase):
             LRPair(" ", ("TGFB1",), ("TGFBR1",), "synthetic test")
 
 
+class GeneSymbolNormalizationTest(unittest.TestCase):
+    """Gene symbols must be normalized the way context labels are."""
+
+    def test_padded_symbol_matches_the_explicit_pairs(self):
+        # A symbol with surrounding whitespace used to be accepted and then
+        # never matched the curated table, so every pair that referenced it
+        # was silently dropped and the caller received an empty edge list.
+        expr, labels = _planted_dataset()
+        genes = [" " + gene for gene in GENES]
+        edges = score_signaling_network(expr, genes, labels, _test_pairs())
+        self.assertEqual(len(edges), 4 * 4 * 3)
+        lookup = _edge_lookup(edges)
+        self.assertAlmostEqual(
+            lookup[("Mic.DAM", "Exc.L2/3", "P_TGFB")].score, 0.64, places=12)
+
+    def test_padded_symbol_matches_the_default_curated_table(self):
+        expr, labels = _planted_dataset()
+        genes = [" " + gene for gene in GENES]
+        edges = score_signaling_network(expr, genes, labels)
+        tgfb_id = next(p.pair_id for p in load_lr_pairs()
+                       if p.ligand == ("TGFB1",))
+        lookup = _edge_lookup(edges)
+        self.assertAlmostEqual(
+            lookup[("Mic.DAM", "Exc.L2/3", tgfb_id)].score, 0.64, places=12)
+
+    def test_symbols_differing_only_by_whitespace_are_duplicates(self):
+        # The docstring of the validator rejects duplicates because they make
+        # column lookup ambiguous; two symbols that differ only by padding
+        # are the same gene and must be rejected the same way.
+        expr, labels = _planted_dataset()
+        genes = list(GENES)
+        genes[1] = genes[0] + " "
+        with self.assertRaises(ValueError):
+            score_signaling_network(expr, genes, labels, _test_pairs())
+
+
 class MappedStateLabelTest(unittest.TestCase):
     """Contexts must accept companion-repository mapped-state labels as-is."""
 

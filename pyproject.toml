@@ -1,0 +1,38 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "sea-ad-glial-neuronal-rewiring"
+version = "0.1.0"
+description = "Data-free ligand-receptor signaling inference utilities for the SEA-AD glial-neuronal rewiring study."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "numpy>=1.23",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=7.0",
+]
+
+[tool.setuptools]
+# The importable package is named "src" and is imported as "src.signaling"
+# throughout the test suite, so it is listed explicitly instead of relying
+# on setuptools' flat-layout auto-discovery.
+packages = ["src"]
+
+[tool.pytest.ini_options]
+minversion = "7.0"
+# The suite lives in "tests/"; pinning it here keeps a bare "pytest" run
+# from wandering into unrelated directories.
+testpaths = ["tests"]
+# The test modules import "src.signaling", which requires the repository
+# root on "sys.path". Without this setting the root directory only reaches
+# "sys.path" through the repository-root "conftest.py", and that file is
+# skipped whenever pytest derives its rootdir from a subdirectory, which
+# happens as soon as pytest is invoked with a path from another working
+# directory. The paths are relative to the rootdir, so the entry below
+# makes the import work from any working directory.
+pythonpath = ["."]
