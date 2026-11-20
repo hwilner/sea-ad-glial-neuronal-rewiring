@@ -62,14 +62,21 @@ Planned work, mapped to the atomic issue backlog:
 | `tests/` | Synthetic tests for signaling-scoring invariants. |
 | `docs/` | Research status, methods scope, pre-registered results skeleton, and contribution guidance. |
 | `data/` | Versioned curated ligand–receptor pair table (`lr_pairs.csv`, v1.0). |
+| `pyproject.toml` | Project metadata, the declared dependency set and the pytest configuration. |
 
 ## Use and validation
 
-Install the Python requirements in an isolated environment, then run:
+Install the project and its test dependencies in an isolated environment, then
+run:
 
 ```bash
+python -m pip install -e ".[test]"
 python -m pytest -q
 ```
+
+`numpy` is the only runtime dependency and `pytest` is the only test
+dependency; both are declared in `pyproject.toml`, so the command above
+installs exactly what the CI workflow exercises.
 
 Latest validation (2026-10-21, main @ `bb80c67`, Python 3.12, CPU, numpy):
 56/56 synthetic tests pass in 0.19 s; planted conversations recovered at the
