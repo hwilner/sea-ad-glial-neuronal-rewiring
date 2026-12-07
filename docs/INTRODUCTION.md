@@ -1,6 +1,4 @@
-# Introduction — Paper 3: Glial–Neuronal Signaling Rewiring along AD Progression
-
-**Series note:** This is **Paper 3 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds on Paper 1** (`sea-ad-spatial-progression-niches` — niche assignments, frozen dataset) **and Paper 2** (`sea-ad-snrna-merfish-state-mapping` — spatially mapped disease states), which together define the cell contexts in which signaling is inferred. Paper 4 builds on this paper's stage-resolved signaling results.
+# Introduction — Glial–Neuronal Signaling Rewiring along AD Progression
 
 ![Concept figure: donors ordered along progression, stage-binned signaling inference, spatial filtering to true neighbors, rewiring statistics, and ROSMAP replication.](figures/01-concept-schematic.png)
 
@@ -12,16 +10,16 @@ Brains run on conversation. Neurons do not merely fire at one another across syn
 
 A key technology for turning expression data into hypotheses about cell–cell communication is ligand–receptor inference [9]. Tools such as CellChat [7] and NicheNet [8] combine curated ligand–receptor interaction databases with expression data (and, in NicheNet's case, downstream gene-regulatory evidence) to predict which sender–receiver cell pairs are communicating and through which pathways. Spatial transcriptomics sharpens these inferences substantially, because true signaling requires proximity: a ligand can reach only those receptors within diffusion or contact distance. MERFISH [10] provides exactly this proximity information at single-cell resolution.
 
-The Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD) [11] combines all the necessary ingredients — matched snRNA-seq and MERFISH from the same donors, quantitative neuropathology, and a continuous pseudo-progression score. Papers 1 and 2 of this series used these data to build, respectively, a map of remodeling spatial niches along progression and uncertainty-quantified maps of molecular disease states in space. This paper addresses the next question: as those niches remodel, how is the *wiring* between glia and neurons — the set of active signaling edges — gained, lost, or rerouted?
+The Seattle Alzheimer's Disease Brain Cell Atlas (SEA-AD) [11] combines all the necessary ingredients — matched snRNA-seq and MERFISH from the same donors, quantitative neuropathology, and a continuous pseudo-progression score. Earlier work used these data to build, respectively, a map of remodeling spatial niches along progression (`sea-ad-spatial-progression-niches`) and uncertainty-quantified maps of molecular disease states in space (`sea-ad-snrna-merfish-state-mapping`). This repository addresses the next question: as those niches remodel, how is the *wiring* between glia and neurons — the set of active signaling edges — gained, lost, or rerouted?
 
 ## Prior work and gap
 
-Ligand–receptor tools have been applied to AD snRNA-seq data, but nearly always by comparing coarse "AD versus control" groups, which conflates disease stage and ignores where in the tissue the signaling occurs. The pseudo-progression axis of SEA-AD, combined with the spatial context from Papers 1–2, enables stage-resolved, spatially constrained inference for the first time. A second gap is validation: signaling inferences from a single dataset are notoriously fragile [9]. The ROSMAP cohorts [12] — and the recent 2.3-million-nuclei, 427-donor, six-region ROSMAP atlas [6] — provide an external replication cohort (controlled access via the Synapse AD Knowledge Portal DUA — requests must be filed early).
+Ligand–receptor tools have been applied to AD snRNA-seq data, but nearly always by comparing coarse "AD versus control" groups, which conflates disease stage and ignores where in the tissue the signaling occurs. The pseudo-progression axis of SEA-AD, combined with the spatial context from that earlier work, enables stage-resolved, spatially constrained inference for the first time. A second gap is validation: signaling inferences from a single dataset are notoriously fragile [9]. The ROSMAP cohorts [12] — and the recent 2.3-million-nuclei, 427-donor, six-region ROSMAP atlas [6] — provide an external replication cohort (controlled access via the Synapse AD Knowledge Portal DUA — requests must be filed early).
 
 ## Research questions
 
 1. Which glial→neuronal and neuronal→glial signaling edges are gained or lost along the pseudo-progression continuum?
-2. Does rewiring concentrate in the remodeling niches identified in Paper 1 — that is, is niche remodeling mechanistically coupled to signaling change?
+2. Does rewiring concentrate in the remodeling niches identified in `sea-ad-spatial-progression-niches` — that is, is niche remodeling mechanistically coupled to signaling change?
 3. Which rewired edges replicate in the independent ROSMAP cohort?
 
 ## Data
@@ -30,17 +28,17 @@ Ligand–receptor tools have been applied to AD snRNA-seq data, but nearly alway
 |---|---|---|
 | SEA-AD snRNA-seq + MERFISH (MTG) | ~1.2M nuclei / ~500K cells, ~84 donors | Open (CELLxGENE / AWS) [11] |
 | ROSMAP snRNA-seq (6 regions) | ~2.3M nuclei, 427 donors | **Controlled (Synapse DUA)** [6, 12] |
-| Paper 1 niches, Paper 2 mapped states | internal | This series |
+| Remodeling niches, mapped disease states | internal | Companion repositories |
 
 ## Methods
 
-Donors are binned into progression stages using the Paper 1 frozen pseudo-progression model. Within each stage, CellChat [7] infers cell-type-pair communication networks, and NicheNet [8] prioritizes ligands with downstream regulatory support. Spatial filtering restricts candidate edges to sender–receiver pairs that actually neighbor each other in the Paper 2 mapped MERFISH tissue (using spatial co-occurrence statistics from Squidpy [13]), and edge strength is additionally resolved within Paper 1 niches. Rewiring statistics compare edge presence and strength across stages with donor-level permutation nulls. Top rewired edges are tested for replication in ROSMAP using the same inference pipeline. All results are reported with uncertainty propagated from Paper 2's mapping.
+Donors are binned into progression stages using the frozen pseudo-progression model from `sea-ad-spatial-progression-niches`. Within each stage, CellChat [7] infers cell-type-pair communication networks, and NicheNet [8] prioritizes ligands with downstream regulatory support. Spatial filtering restricts candidate edges to sender–receiver pairs that actually neighbor each other in the mapped MERFISH tissue of `sea-ad-snrna-merfish-state-mapping` (using spatial co-occurrence statistics from Squidpy [13]), and edge strength is additionally resolved within the remodeling niches. Rewiring statistics compare edge presence and strength across stages with donor-level permutation nulls. Top rewired edges are tested for replication in ROSMAP using the same inference pipeline. All results are reported with uncertainty propagated from the state mapping.
 
 ## Expected contributions
 
 - A stage-resolved map of glial–neuronal signaling rewiring along human AD progression, spatially anchored to remodeling niches.
 - A prioritized, independently validated set of rewired signaling edges as candidate mechanistic handles (for example, protective versus toxic glial signaling near vulnerable neurons).
-- A reusable, spatially constrained signaling-inference workflow for the series.
+- A reusable, spatially constrained signaling-inference workflow for later work.
 
 ## Scope and boundary
 

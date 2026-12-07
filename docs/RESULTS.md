@@ -1,4 +1,4 @@
-# Results — Paper 3: Glial–Neuronal Signaling Rewiring along AD Progression
+# Results — Glial–Neuronal Signaling Rewiring along AD Progression
 
 **Status: pre-registered skeleton.** This repository is at the planning stage: no
 empirical analysis has been run on real data, and no SEA-AD or ROSMAP results
@@ -18,8 +18,8 @@ signaling* — no causal language.
 **Authorizing issues:** [#5](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/5)
 (umbrella) with [#7](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/7);
 inference utility per closed [#4](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/4).
-Stage bins use Paper 1's frozen pseudo-progression model; contexts are Paper 2
-mapped states. *Pre-registered placeholder.*
+Stage bins use the frozen upstream pseudo-progression model; contexts are the
+mapped disease states. *Pre-registered placeholder.*
 
 | Progression stage | Donors (n) | Contexts scored (n) | Candidate edges (n) | Edges passing spatial filter (n) | Median edge score |
 |---|---|---|---|---|---|
@@ -56,13 +56,13 @@ Benjamini–Hochberg FDR. *Pre-registered placeholder.*
 | Pre-registered primary edges | *pending* | Bonferroni | *pending* | *pending* |
 | ROSMAP replication (pre-specified edges only) | *pending* | Light (small family) | *pending* | *pending* |
 
-## Table 4. Niche-resolved rewiring breakdown (Paper 1 niches)
+## Table 4. Niche-resolved rewiring breakdown (upstream remodeling niches)
 
 **Authorizing issue:** [#9](https://github.com/hwilner/sea-ad-glial-neuronal-rewiring/issues/9).
-Tests the central hypothesis that rewiring concentrates in Paper 1's
+Tests the central hypothesis that rewiring concentrates in the
 early-remodeling niches. *Pre-registered placeholder.*
 
-| Niche (Paper 1) | Sections present (n) | Rewired edges (n) | Gained (n) | Lost (n) | Mean |effect size| |
+| Niche | Sections present (n) | Rewired edges (n) | Gained (n) | Lost (n) | Mean |effect size| |
 |---|---|---|---|---|---|---|
 | *pending* | *pending* | *pending* | *pending* | *pending* | *pending* |
 

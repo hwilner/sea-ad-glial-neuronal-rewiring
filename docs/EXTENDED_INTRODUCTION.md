@@ -1,10 +1,10 @@
-# Extended Introduction — Paper 3: How Alzheimer's Rewires the Brain's Cell-to-Cell Conversations
+# Extended Introduction — How Alzheimer's Rewires the Brain's Cell-to-Cell Conversations
 
 ![Concept figure: donors ordered along progression, stage-binned signaling inference, spatial filtering to true neighbors, rewiring statistics, and ROSMAP replication.](figures/01-concept-schematic.png)
 
 *Figure: the pipeline in one view — signaling is inferred within each progression stage, restricted to cell pairs that actually touch in mapped MERFISH tissue, compared across stages to find gained and lost conversations, and re-tested in an independent cohort.*
 
-> **Series note.** This is **Paper 3 of 4** in the SEA-AD spatial Alzheimer's progression series. **It builds on Paper 1** (`sea-ad-spatial-progression-niches` — which mapped 1.89M MERFISH cells from 27 donors and 69 sections into ~8 remodeling niches per section, with top neighborhood enrichment L4 IT – L5 IT at z = 31.2) **and Paper 2** (`sea-ad-snrna-merfish-state-mapping` — which maps deep molecular disease states onto those spatial coordinates). Paper 1 gave us the *where*, Paper 2 the *who-and-what-state*; this paper asks **who is talking to whom, and how the conversation changes as Alzheimer's progresses**. Paper 4 (`sea-ad-cross-region-extension`) tests whether our findings generalize across brain regions.
+> **Context.** This repository builds on two companion studies: `sea-ad-spatial-progression-niches` — which mapped 1.89M MERFISH cells from 27 donors and 69 sections into ~8 remodeling niches per section, with top neighborhood enrichment L4 IT – L5 IT at z = 31.2 — and `sea-ad-snrna-merfish-state-mapping` — which maps deep molecular disease states onto those spatial coordinates. The first gave us the *where*, the second the *who-and-what-state*; this repository asks **who is talking to whom, and how the conversation changes as Alzheimer's progresses**.
 
 **Who this is for:** readers with zero biology or academic background.
 
@@ -45,7 +45,7 @@ Suppose the phonebook of known message–lock pairs has two entries: ligand "CAL
 
 The score is just a product: a conversation can only be loud if *both* sides are loud — a shouted message with no lock on the other end (6 × 0) scores zero, and so does a displayed lock nobody is messaging (0 × 5). In this toy tissue, astrocytes are mainly telling neurons to calm down.
 
-Is a score of 30 impressive? Only relative to chance. So we do the same trick Paper 1 used for neighbor counts: **shuffle the cell-type labels** (relabel cells at random, keeping all measurements), recompute the score, and repeat many times. If shuffled datasets routinely also produce ~30, the real score means nothing; if shuffles give 2, 5, 1, 4, then 30 is far above anything random relabeling produced, and we trust it. That is the entire logic of the "permutation nulls" and "communication probabilities" below.
+Is a score of 30 impressive? Only relative to chance. So we do the same trick the companion niche-mapping work used for neighbor counts: **shuffle the cell-type labels** (relabel cells at random, keeping all measurements), recompute the score, and repeat many times. If shuffled datasets routinely also produce ~30, the real score means nothing; if shuffles give 2, 5, 1, 4, then 30 is far above anything random relabeling produced, and we trust it. That is the entire logic of the "permutation nulls" and "communication probabilities" below.
 
 Now the two tools automate this at scale:
 
@@ -73,12 +73,12 @@ Free resources for the underlying math and stats:
 
 ## 4. Why "where" matters: spatial constraint
 
-A text only arrives if the phones are in range. Ligands diffuse over tiny distances or require direct contact, so **only neighboring cells can realistically signal**. Dissociated sequencing (the blender) cannot see neighbors — but MERFISH [9] can. That is why Paper 2's mapped MERFISH tissue is the launchpad for this paper: we plan to restrict candidate ligand–receptor edges to sender–receiver pairs that actually sit next to each other in real tissue, using the same neighbor-counting statistics as Paper 1 [12]. This one filter removes a huge fraction of the false positives that plague blend-only signaling studies.
+A text only arrives if the phones are in range. Ligands diffuse over tiny distances or require direct contact, so **only neighboring cells can realistically signal**. Dissociated sequencing (the blender) cannot see neighbors — but MERFISH [9] can. That is why the mapped MERFISH tissue of `sea-ad-snrna-merfish-state-mapping` is the launchpad for this repository: we plan to restrict candidate ligand–receptor edges to sender–receiver pairs that actually sit next to each other in real tissue, using the same neighbor-counting statistics as the companion niche-mapping work [12]. This one filter removes a huge fraction of the false positives that plague blend-only signaling studies.
 
 ```mermaid
 flowchart LR
-    P1[Paper 1: niches<br/>WHERE tissue remodels] --> C{Spatial filter:<br/>are sender & receiver<br/>actually neighbors?}
-    P2[Paper 2: mapped states<br/>WHO is where, in which state] --> C
+    P1[Niche map<br/>WHERE tissue remodels] --> C{Spatial filter:<br/>are sender & receiver<br/>actually neighbors?}
+    P2[Mapped states<br/>WHO is where, in which state] --> C
     DB[(Ligand–receptor<br/>phonebook database)] --> CC[CellChat / NicheNet<br/>per progression stage]
     C --> CC
     CC --> R[Rewiring statistics:<br/>which edges gained / lost<br/>along progression]
@@ -87,13 +87,13 @@ flowchart LR
 
 ## 5. What "rewiring" means here
 
-Most AD signaling studies compare two buckets — "AD" versus "control." That is like comparing a city's traffic at 3 a.m. and 6 p.m. and declaring one change: it conflates everything in between. SEA-AD gives each donor a continuous **pseudo-progression score** [10] — a position on the disease timeline built from quantitative pathology — and Paper 1 froze that model. We therefore plan to bin donors into stages and ask, *stage by stage*: which glia→neuron edges appear? Which vanish? Which reroute from one receiver to another? A **rewired edge** is simply a conversation whose strength changes significantly along that timeline — "significantly" meaning: bigger than the changes we see when we shuffle the stage labels on donors, the same shuffle-test logic as in Section 3, one level up. And because Paper 1 found niches that remodel early, we can ask the sharper question: is the rewiring *concentrated inside the remodeling niches* — is the tissue restructuring mechanistically coupled to the conversation change?
+Most AD signaling studies compare two buckets — "AD" versus "control." That is like comparing a city's traffic at 3 a.m. and 6 p.m. and declaring one change: it conflates everything in between. SEA-AD gives each donor a continuous **pseudo-progression score** [10] — a position on the disease timeline built from quantitative pathology — and the companion niche-mapping work froze that model. We therefore plan to bin donors into stages and ask, *stage by stage*: which glia→neuron edges appear? Which vanish? Which reroute from one receiver to another? A **rewired edge** is simply a conversation whose strength changes significantly along that timeline — "significantly" meaning: bigger than the changes we see when we shuffle the stage labels on donors, the same shuffle-test logic as in Section 3, one level up. And because that work found niches that remodel early, we can ask the sharper question: is the rewiring *concentrated inside the remodeling niches* — is the tissue restructuring mechanistically coupled to the conversation change?
 
 ```mermaid
 flowchart TB
-    P1[Paper 1<br/>sea-ad-spatial-progression-niches<br/>remodeling niches] --> P3
-    P2[Paper 2<br/>sea-ad-snrna-merfish-state-mapping<br/>states in space] --> P3
-    P3[Paper 3: THIS REPO<br/>sea-ad-glial-neuronal-rewiring<br/>stage-resolved signaling rewiring] --> P4[Paper 4<br/>sea-ad-cross-region-extension<br/>do rewired edges generalize?]
+    P1[sea-ad-spatial-progression-niches<br/>remodeling niches] --> P3
+    P2[sea-ad-snrna-merfish-state-mapping<br/>states in space] --> P3
+    P3[THIS REPO<br/>sea-ad-glial-neuronal-rewiring<br/>stage-resolved signaling rewiring]
 ```
 
 ## 6. Trust, but verify: ROSMAP replication
@@ -106,7 +106,7 @@ A second honesty note: inferred signaling is **correlational**. Expression plus 
 
 1. A stage-resolved map of glial–neuronal signaling rewiring along the human AD progression continuum, anchored in real tissue space.
 2. A prioritized, externally replicated set of gained/lost edges — candidate mechanistic handles, e.g. protective versus toxic glial signals near vulnerable neurons.
-3. A reusable, spatially constrained signaling workflow that Paper 4 carries to new brain regions.
+3. A reusable, spatially constrained signaling workflow that later work can carry to new brain regions.
 
 ## References
 

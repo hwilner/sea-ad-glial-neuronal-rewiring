@@ -1,4 +1,4 @@
-# SEA-AD Glial–Neuronal Signaling Rewiring (Paper 3)
+# SEA-AD Glial–Neuronal Signaling Rewiring
 
 ## Introduction
 
@@ -11,21 +11,21 @@ introduction.
 
 ## Extended introduction
 
-This is **Paper 3** of the SEA-AD spatial Alzheimer's progression series
-(4 papers). **It builds on Papers 1 and 2** (`sea-ad-spatial-progression-niches`,
-`sea-ad-snrna-merfish-state-mapping`): niche assignments from Paper 1 and
-spatially mapped disease states from Paper 2 define the sender–receiver cell
+It builds on two companion repositories (`sea-ad-spatial-progression-niches`,
+`sea-ad-snrna-merfish-state-mapping`): niche assignments from the former and
+spatially mapped disease states from the latter define the sender–receiver cell
 contexts analyzed here. The extended plain-language introduction
 ([docs/EXTENDED_INTRODUCTION.md](docs/EXTENDED_INTRODUCTION.md)) explains the
-biology and the series context; concept figures live in
+biology and the study context; concept figures live in
 [docs/figures/](docs/figures/).
 
 ## Materials and methods
 
 [docs/METHODS.md](docs/METHODS.md) defines the planned pipeline and its
-decision rules: progression staging inherited frozen from Paper 1;
+decision rules: progression staging inherited frozen from
+`sea-ad-spatial-progression-niches`;
 CellChat-style ligand–receptor inference with NicheNet re-ranking and a
-spatial filter on Paper 2 maps (Step 2, open-decision table); donor-level
+spatial filter on the companion mapped MERFISH states (Step 2, open-decision table); donor-level
 permutation nulls with BH-FDR primary and Bonferroni for pre-registered edges
 (Step 4); parametric-vs-non-parametric decision guide; and hygiene rules —
 donor as the unit of replication, recorded seeds, within-donor scoring,

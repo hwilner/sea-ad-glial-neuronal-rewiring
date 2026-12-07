@@ -1,4 +1,4 @@
-# Methods — Paper 3: Glial–Neuronal Signaling Rewiring along AD Progression
+# Methods — Glial–Neuronal Signaling Rewiring along AD Progression
 
 **Audience:** new contributors who are new to data science. This document separates what exists from what is planned, and explains the reasoning behind every planned decision.
 
@@ -25,8 +25,8 @@ This repository is at the **planning stage**. What exists today:
 flowchart LR
     A[#3 ROSMAP DUA<br/>file early, runs in background] -.-> E
     B[#4 LR inference utility<br/>+ synthetic tests] --> C[Stage-resolved CellChat /<br/>NicheNet per progression stage]
-    P1[Paper 1 frozen stages<br/>+ niches] --> C
-    P2[Paper 2 mapped states<br/>+ spatial neighbors] --> C
+    P1[Frozen stages<br/>+ niches] --> C
+    P2[Mapped states<br/>+ spatial neighbors] --> C
     C --> D[#5 Rewiring statistics<br/>donor-level permutation nulls]
     D --> E[#2 ROSMAP replication<br/>of top edges]
     E --> F[#1 Results package<br/>+ manuscript]
@@ -34,9 +34,9 @@ flowchart LR
 
 ### Step 1 — Progression staging (inherited, not rebuilt)
 
-**Plan.** Donors are binned into progression stages using Paper 1's **frozen** pseudo-progression model.
+**Plan.** Donors are binned into progression stages using the **frozen** pseudo-progression model from `sea-ad-spatial-progression-niches`.
 
-**Why.** The pseudo-progression axis is the series' single timeline. Re-deriving it here would make stage boundaries incomparable with Papers 1 and 2. Binning a continuous axis loses information, so edge strength is *also* modeled continuously (see Step 4); bins are for interpretable network displays, models use the continuum.
+**Why.** The pseudo-progression axis is the shared timeline across the related analyses. Re-deriving it here would make stage boundaries incomparable with the upstream niche-mapping and state-mapping work. Binning a continuous axis loses information, so edge strength is *also* modeled continuously (see Step 4); bins are for interpretable network displays, models use the continuum.
 
 ### Step 2 — Ligand–receptor inference utility (issue #4)
 
@@ -48,15 +48,15 @@ flowchart LR
 |---|---|---|---|
 | CellChat [1] | Mature communication-probability model; handles complexes and cofactors; good network visualizations | Expression-only evidence; known false positives from co-expression | Building the stage-resolved network backbone — **default** |
 | NicheNet [2] | Uses downstream target-gene evidence; better at ranking *functional* ligands | Needs a receiver gene-expression signature; less suited to whole-network enumeration | Prioritizing which ligands actually drive receiver responses |
-| Spatially-constrained LR (custom, on Paper 2 maps) | Only edges between true neighbors survive; big false-positive reduction | Depends on Paper 2 mapping quality; thinner literature precedent | The SEA-AD spatial analysis, where proximity is measurable [3] |
+| Spatially-constrained LR (custom, on the mapped MERFISH states) | Only edges between true neighbors survive; big false-positive reduction | Depends on the upstream mapping quality; thinner literature precedent | The SEA-AD spatial analysis, where proximity is measurable [3] |
 
 **Rule:** CellChat defines the candidate network; NicheNet re-ranks ligands for the top rewired sender–receiver pairs; the spatial filter is applied to *all* candidate edges in the MERFISH analysis. An edge that survives all three is a high-confidence hit.
 
 ### Step 3 — Spatial filtering and niche resolution
 
-**Plan.** Restrict candidate edges to sender–receiver pairs that significantly co-occur as neighbors in Paper 2's mapped tissue (Squidpy co-occurrence / neighborhood enrichment [3]), and resolve edge strength *within* Paper 1's niches (~8 per section).
+**Plan.** Restrict candidate edges to sender–receiver pairs that significantly co-occur as neighbors in the mapped MERFISH tissue (Squidpy co-occurrence / neighborhood enrichment [3]), and resolve edge strength *within* the remodeling niches (~8 per section).
 
-**Why.** Ligands act over microns; an edge between cell types that never touch is biologically implausible regardless of expression levels. Niche-resolved edge strength tests the paper's central hypothesis: that rewiring concentrates in Paper 1's early-remodeling niches.
+**Why.** Ligands act over microns; an edge between cell types that never touch is biologically implausible regardless of expression levels. Niche-resolved edge strength tests the study's central hypothesis: that rewiring concentrates in the early-remodeling niches.
 
 ### Step 4 — Rewiring statistics (issue #5)
 
@@ -107,7 +107,7 @@ flowchart TD
 - **Donor is the unit of replication.** ~1.2M nuclei from ~84 donors [4] are 84 independent observations, not 1.2 million. All inference is donor-level; cell-level p-values would be pseudoreplication and are banned from results.
 - **Seeds.** Permutation counts, model fits, and any stochastic tool get recorded seeds; every figure regenerates from seed + frozen inputs.
 - **Batch effects.** Expression batches correlate with donors; network scores are computed within donor first and combined across donors, so no cross-donor batch can manufacture an edge.
-- **Frozen upstream inputs.** Paper 1 stages/niches and Paper 2 state maps are read-only, versioned inputs. Mapping uncertainty from Paper 2 is propagated: edges whose sender/receiver states are low-confidence are flagged, not hidden.
+- **Frozen upstream inputs.** The upstream stages/niches and state maps are read-only, versioned inputs. Mapping uncertainty from the state mapping is propagated: edges whose sender/receiver states are low-confidence are flagged, not hidden.
 - **Correlational language.** All outputs describe *inferred, spatially consistent signaling* — never causal communication [1, 2].
 - **Compliance.** ROSMAP outputs are governed by the Synapse DUA; nothing derived from ROSMAP is released until the DUA permits it.
 
